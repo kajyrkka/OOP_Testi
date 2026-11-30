@@ -8,35 +8,37 @@ Toteuta arvauspeli oliopohjaisesti alla olevan luokkakaavion mukaisena luokkana 
 
 `-` = private, `+` = public.
 
-- Konstruktorissa annetaan parametrina maksimiarvo. Peli arpoo arvattavan luvun väliltä `1`–`maxNumber`.
-- Peli toteutetaan jäsenfunktioon `play()`. Se kysyy arvauksia, kunnes pelaaja arvaa oikein.
-- `getRandomNumber()` palauttaa arvottavan (oikean) luvun.
+- Konstruktorissa annetaan parametrina maksimiarvo `maxNumber`. Konstruktori alustaa jäsenmuuttujat
+  ja tulostaa `CONSTRUCTOR: <maxNumber>`. Destruktori tulostaa `DESTRUCTOR`.
+- `createRandomNumber()` arpoo arvattavan luvun väliltä `1`–`maxNumber` jäsenmuuttujaan `randomNumber`.
+- `play()` arpoo ensin luvun kutsumalla `createRandomNumber()`, ja kysyy sitten arvauksia,
+  kunnes pelaaja arvaa oikein. Pelaajan arvaus on `play()`-funktion paikallinen muuttuja.
 - `getResult()` palauttaa, kuinka monella arvauksella oikea luku löytyi.
-- Lisää peliin debug-tietoa: konstruktori ja destruktori tulostavat, mitä niissä tapahtuu.
 - Luokan esittely kirjoitetaan otsikkotiedostoon `Game.h` ja toteutus tiedostoon `Game.cpp`.
-- Tee lopuksi `main.cpp`, jonka `main()`-funktiossa luodaan `Game`-olio (maksimiarvo 10) ja ajetaan peli.
-  Pelin jälkeen `main()` tulostaa tuloksen (rivi *You quessed the right answer...*) käyttäen
-  jäsenfunktioita `getRandomNumber()` ja `getResult()`.
+- Tee lopuksi `main.cpp`, jonka `main()`-funktiossa luodaan `Game`-olio (maksimiarvo 10), ajetaan peli
+  ja tulostetaan arvausten määrä `getResult()`-funktion avulla.
 
 ## Esimerkkitulostus
 
 Kun oikea luku on 5 ja pelaaja arvaa 3, 7 ja 5:
 
 ```
-GAME CONSTRUCTOR: object initialized with 10 as a maximum value
-Give your guess between 1-10
-Your guess is too small
-Give your guess between 1-10
-Your guess is too big
-Give your guess between 1-10
-Your quess is right = 5
-You quessed the right answer = 5 with 3 quesses
-GAME DESTRUCTOR: object cleared from stack memory
+CONSTRUCTOR: 10
+Anna arvaus 1-10
+Liian pieni
+Anna arvaus 1-10
+Liian suuri
+Anna arvaus 1-10
+Oikea vastaus!
+Arvauksia: 3
+DESTRUCTOR
 ```
 
-Rivin *You quessed the right answer...* tulostaa `main()`, muut rivit `Game`-luokka.
-Testit vertaavat `Game`-luokan tulostusta tähän **merkki merkiltä**, joten kopioi tekstit tarkasti,
-myös kirjoitusvirheet ("quess"). Lisäksi testit tarkistavat `getRandomNumber()`- ja `getResult()`-paluuarvot.
+Rivin `Arvauksia: 3` tulostaa `main()`, ja sen sanamuodon saat valita itse. Muut rivit tulostaa
+`Game`-luokka, ja testit vertaavat niitä tähän **merkki merkiltä**, joten kopioi tekstit tarkasti.
+
+Testit tarkistavat vain `Game`-luokan: luokkakaavion mukaiset jäsenet, `play()`-funktion tulostuksen
+ja `getResult()`-funktion paluuarvon. `main.cpp`:tä ei testata.
 
 ## Tiedostot
 
@@ -56,6 +58,6 @@ ja `main()`-funktion.
 - Jos peli ei käynnisty, koska testien kääntäminen epäonnistuu: valitse
   *Edit → Preferences → Build & Run → General → Build before deploying:*
   **Build Only the Application to Be Run**. Tyypillisiä syitä testien kääntövirheisiin:
-  konstruktori ei ole muotoa `Game(int)`, `play()`, `getRandomNumber()` tai `getResult()` puuttuu tai on eri niminen,
-  tai `main()` on kirjoitettu tiedostoon `Game.cpp` eikä `main.cpp`.
+  konstruktori ei ole muotoa `Game(int)`, `play()`, `createRandomNumber()` tai `getResult()` puuttuu
+  tai on eri niminen, tai `main()` on kirjoitettu tiedostoon `Game.cpp` eikä `main.cpp`.
 - GitHubissa testit ajetaan jokaisella pushilla: **Actions**-välilehti → *viikko2*.

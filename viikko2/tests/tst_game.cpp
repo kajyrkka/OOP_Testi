@@ -1,17 +1,15 @@
 // Automatic tests for viikko2: Arvauspeli oliopohjaisesti.
 //
+// Only the Game class is tested (main.cpp is not compiled into the tests).
 // The tests feed guesses to Game::play() through std::cin and compare the
 // text written to std::cout line by line, exactly, with the expected output.
 // The secret number is random, so every possible secret number 1..maxNumber
 // is tried and the test passes if the output matches one of them exactly.
-// The getters are tested separately: getRandomNumber() must return the number
-// that play() accepted as right, and getResult() the number of guesses.
-// (main.cpp, which prints the final result line, is not tested.)
+// getResult() is tested separately: it must return the number of guesses.
 
 #include <QtTest>
 
 #include <climits>
-#include <cstdlib>
 #include <functional>
 #include <iostream>
 #include <sstream>
@@ -22,20 +20,15 @@
 #include "Game.h"
 
 // ---------------------------------------------------------------------------
-// Expected texts, exactly as in the assignment's example screenshot.
+// Expected texts, exactly as in the assignment.
 // ---------------------------------------------------------------------------
 namespace expected {
-std::string constructor(int max)
-{
-    return "GAME CONSTRUCTOR: object initialized with " + std::to_string(max)
-           + " as a maximum value";
-}
-std::string prompt(int max) { return "Give your guess between 1-" + std::to_string(max); }
-const std::string tooSmall = "Your guess is too small";
-const std::string tooBig = "Your guess is too big";
-const std::string rightPrefix = "Your quess is right = ";
-std::string right(int n) { return rightPrefix + std::to_string(n); }
-const std::string destructor = "GAME DESTRUCTOR: object cleared from stack memory";
+std::string constructor(int max) { return "CONSTRUCTOR: " + std::to_string(max); }
+std::string prompt(int max) { return "Anna arvaus 1-" + std::to_string(max); }
+const std::string tooSmall = "Liian pieni";
+const std::string tooBig = "Liian suuri";
+const std::string right = "Oikea vastaus!";
+const std::string destructor = "DESTRUCTOR";
 } // namespace expected
 
 // ---------------------------------------------------------------------------
@@ -48,22 +41,20 @@ constexpr bool hasNoDefaultConstructor = !std::is_default_constructible_v<Game>;
 template<class T> concept PublicVoidPlay = requires(T &g) {
     { g.play() } -> std::same_as<void>;
 };
-template<class T> concept PublicGetRandomNumber = requires(T &g) {
-    { g.getRandomNumber() } -> std::same_as<int>;
+template<class T> concept PublicVoidCreateRandomNumber = requires(T &g) {
+    { g.createRandomNumber() } -> std::same_as<void>;
 };
 template<class T> concept PublicGetResult = requires(T &g) {
     { g.getResult() } -> std::same_as<int>;
 };
 template<class T> concept PublicMaxNumber = requires(T &g) { g.maxNumber; };
-template<class T> concept PublicPlayerGuess = requires(T &g) { g.playerGuess; };
 template<class T> concept PublicRandomNumber = requires(T &g) { g.randomNumber; };
 template<class T> concept PublicNumOfGuesses = requires(T &g) { g.numOfGuesses; };
 
 constexpr bool playIsPublicVoid = PublicVoidPlay<Game>;
-constexpr bool getRandomNumberIsPublicInt = PublicGetRandomNumber<Game>;
+constexpr bool createRandomNumberIsPublicVoid = PublicVoidCreateRandomNumber<Game>;
 constexpr bool getResultIsPublicInt = PublicGetResult<Game>;
 constexpr bool maxNumberIsPublic = PublicMaxNumber<Game>;
-constexpr bool playerGuessIsPublic = PublicPlayerGuess<Game>;
 constexpr bool randomNumberIsPublic = PublicRandomNumber<Game>;
 constexpr bool numOfGuessesIsPublic = PublicNumOfGuesses<Game>;
 
@@ -106,16 +97,14 @@ static std::vector<std::string> splitLines(const std::string &text)
 static std::vector<std::string> expectedLines(int max, int n, const std::vector<int> &guesses)
 {
     std::vector<std::string> lines{expected::constructor(max)};
-    int count = 0;
     for (int g : guesses) {
         lines.push_back(expected::prompt(max));
-        ++count;
         if (g < n) {
             lines.push_back(expected::tooSmall);
         } else if (g > n) {
             lines.push_back(expected::tooBig);
         } else {
-            lines.push_back(expected::right(n));
+            lines.push_back(expected::right);
             break;
         }
     }
@@ -123,22 +112,28 @@ static std::vector<std::string> expectedLines(int max, int n, const std::vector<
     return lines;
 }
 
+// Number of guesses made until (and including) the right one.
+static int guessesUntil(int n, const std::vector<int> &guesses)
+{
+    int count = 0;
+    for (int g : guesses) {
+        ++count;
+        if (g == n)
+            break;
+    }
+    return count;
+}
+
 struct GameRun
 {
     std::string output;
     bool ranOutOfInput = false;
-    int randomNumber = INT_MIN; // from getRandomNumber(), INT_MIN if missing
-    int result = INT_MIN;       // from getResult(), INT_MIN if missing
+    int resultBeforePlay = INT_MIN; // getResult() before play(); INT_MIN if missing
+    int result = INT_MIN;           // getResult() after play();  INT_MIN if missing
 };
 
-// Templates: if a getter is missing, these still compile (and return INT_MIN).
-template<class G> int callGetRandomNumber(G &g)
-{
-    if constexpr (PublicGetRandomNumber<G>)
-        return g.getRandomNumber();
-    else
-        return INT_MIN;
-}
+// Template: if getResult() is missing, this still compiles (and returns INT_MIN),
+// so only the tests that need it fail.
 template<class G> int callGetResult(G &g)
 {
     if constexpr (PublicGetResult<G>)
@@ -167,8 +162,8 @@ static GameRun runGame(int max, const std::vector<int> &guesses)
     GameRun run;
     try {
         Game game(max);
+        run.resultBeforePlay = callGetResult(game);
         game.play();
-        run.randomNumber = callGetRandomNumber(game);
         run.result = callGetResult(game);
     } catch (const std::ios_base::failure &) {
         run.ranOutOfInput = true;
@@ -190,6 +185,36 @@ static std::string joinLines(const std::vector<std::string> &lines)
     return s;
 }
 
+// Finds the secret number n (1..max) whose expected output equals the actual
+// output. Returns 0 and fills best/bestPrefix with the closest candidate if none does.
+static int matchSecret(int max, const std::vector<int> &guesses,
+                       const std::vector<std::string> &actual,
+                       std::vector<std::string> &best, size_t &bestPrefix)
+{
+    for (int n = 1; n <= max; ++n) {
+        std::vector<std::string> exp = expectedLines(max, n, guesses);
+        if (exp == actual)
+            return n;
+        size_t prefix = 0;
+        while (prefix < exp.size() && prefix < actual.size() && exp[prefix] == actual[prefix])
+            ++prefix;
+        if (best.empty() || prefix > bestPrefix) {
+            bestPrefix = prefix;
+            best = exp;
+        }
+    }
+    return 0;
+}
+
+static QString ranOutMessage(int max, const std::vector<std::string> &actual)
+{
+    return QString("play() kept asking for guesses after all numbers 1-%1 were guessed. "
+                   "It should stop at the right answer (is the secret number between 1 and %1?).\n"
+                   "  Output was:\n%2")
+        .arg(max)
+        .arg(QString::fromStdString(joinLines(actual)));
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -201,8 +226,8 @@ private slots:
     void classStructure();
     void fullGame_data();
     void fullGame();
-    void getters_data();
-    void getters();
+    void getResult_data();
+    void getResult();
 };
 
 void TestGame::classStructure()
@@ -210,10 +235,9 @@ void TestGame::classStructure()
     QVERIFY2(hasPublicIntConstructor, "Game(int) constructor must be public");
     QVERIFY2(hasNoDefaultConstructor, "Game should only have the Game(int) constructor");
     QVERIFY2(playIsPublicVoid, "play() must be public and return void");
-    QVERIFY2(getRandomNumberIsPublicInt, "getRandomNumber() must be public and return int");
+    QVERIFY2(createRandomNumberIsPublicVoid, "createRandomNumber() must be public and return void");
     QVERIFY2(getResultIsPublicInt, "getResult() must be public and return int");
     QVERIFY2(!maxNumberIsPublic, "maxNumber must be private");
-    QVERIFY2(!playerGuessIsPublic, "playerGuess must be private");
     QVERIFY2(!randomNumberIsPublic, "randomNumber must be private");
     QVERIFY2(!numOfGuessesIsPublic, "numOfGuesses must be private");
 }
@@ -242,34 +266,12 @@ void TestGame::fullGame()
         const GameRun run = runGame(max, guesses);
         const std::vector<std::string> actual = splitLines(run.output);
 
-        if (run.ranOutOfInput) {
-            QFAIL(qPrintable(QString("play() kept asking for guesses after all numbers 1-%1 "
-                                     "were guessed. It should stop at the right answer.\n"
-                                     "  Output was:\n%2")
-                                 .arg(max)
-                                 .arg(QString::fromStdString(joinLines(actual)))));
-        }
+        if (run.ranOutOfInput)
+            QFAIL(qPrintable(ranOutMessage(max, actual)));
 
-        // Find the secret number whose expected output matches best.
         std::vector<std::string> best;
         size_t bestPrefix = 0;
-        bool matched = false;
-        for (int n = 1; n <= max && !matched; ++n) {
-            std::vector<std::string> exp = expectedLines(max, n, guesses);
-            if (exp == actual) {
-                matched = true;
-                break;
-            }
-            size_t prefix = 0;
-            while (prefix < exp.size() && prefix < actual.size() && exp[prefix] == actual[prefix])
-                ++prefix;
-            if (best.empty() || prefix > bestPrefix) {
-                bestPrefix = prefix;
-                best = exp;
-            }
-        }
-
-        if (!matched) {
+        if (matchSecret(max, guesses, actual, best, bestPrefix) == 0) {
             const size_t i = bestPrefix;
             const QString exp = i < best.size() ? QString::fromStdString(best[i])
                                                 : QString("<no more lines>");
@@ -289,7 +291,7 @@ void TestGame::fullGame()
     }
 }
 
-void TestGame::getters_data()
+void TestGame::getResult_data()
 {
     QTest::addColumn<int>("max");
     QTest::addColumn<GuessOrder>("order");
@@ -299,13 +301,11 @@ void TestGame::getters_data()
     QTest::newRow("max 1, guess 1") << 1 << GuessOrder(ascending);
 }
 
-void TestGame::getters()
+void TestGame::getResult()
 {
     QFETCH(int, max);
     QFETCH(GuessOrder, order);
 
-    if (!getRandomNumberIsPublicInt)
-        QFAIL("getRandomNumber() is missing (it must be public and return int)");
     if (!getResultIsPublicInt)
         QFAIL("getResult() is missing (it must be public and return int)");
 
@@ -316,45 +316,35 @@ void TestGame::getters()
         const std::vector<std::string> actual = splitLines(run.output);
 
         if (run.ranOutOfInput)
-            QFAIL(qPrintable(QString("play() kept asking for guesses after all numbers 1-%1 "
-                                     "were guessed. It should stop at the right answer.")
-                                 .arg(max)));
+            QFAIL(qPrintable(ranOutMessage(max, actual)));
 
-        // The guess that play() accepted as right.
-        int accepted = INT_MIN;
-        for (const auto &line : actual)
-            if (line.rfind(expected::rightPrefix, 0) == 0)
-                accepted = std::atoi(line.c_str() + expected::rightPrefix.size());
-        if (accepted == INT_MIN)
-            QFAIL(qPrintable(QString("play() never printed \"%1<number>\".\n  Output was:\n%2")
-                                 .arg(QString::fromStdString(expected::rightPrefix),
-                                      QString::fromStdString(joinLines(actual)))));
+        if (run.resultBeforePlay != 0)
+            QFAIL(qPrintable(QString("getResult() returned %1 before play() was called, but no "
+                                     "guesses had been made yet (is numOfGuesses set to 0 in the "
+                                     "constructor?)")
+                                 .arg(run.resultBeforePlay)));
 
-        if (run.randomNumber < 1 || run.randomNumber > max)
-            QFAIL(qPrintable(QString("getRandomNumber() returned %1, but it must be between 1 and %2 "
-                                     "(round %3)")
-                                 .arg(run.randomNumber).arg(max).arg(round)));
-        if (run.randomNumber != accepted)
-            QFAIL(qPrintable(QString("getRandomNumber() returned %1, but play() accepted %2 as the "
-                                     "right answer (round %3)")
-                                 .arg(run.randomNumber).arg(accepted).arg(round)));
-
-        // Number of guesses made until the right one.
-        int count = 0;
-        for (int g : guesses) {
-            ++count;
-            if (g == accepted)
-                break;
+        // Which secret number did this game have? (Known only if the output is right;
+        // otherwise the guesses are counted from the prompts.)
+        std::vector<std::string> best;
+        size_t bestPrefix = 0;
+        const int n = matchSecret(max, guesses, actual, best, bestPrefix);
+        int made = 0;
+        if (n > 0) {
+            made = guessesUntil(n, guesses);
+        } else {
+            for (const auto &line : actual)
+                if (line == expected::prompt(max))
+                    ++made;
         }
-        if (run.result != count)
+
+        if (run.result != made)
             QFAIL(qPrintable(QString("getResult() returned %1, but %2 guesses were made "
-                                     "(guesses %3, right answer %4, round %5)")
-                                 .arg(run.result).arg(count)
-                                 .arg(max == 1 ? QString("1")
-                                               : guesses.front() == 1 ? QString("1,2,3...")
-                                                                      : QString("%1,%2,%3...")
-                                                                            .arg(max).arg(max - 1).arg(max - 2))
-                                 .arg(accepted).arg(round)));
+                                     "(max %3, round %4)")
+                                 .arg(run.result)
+                                 .arg(made)
+                                 .arg(max)
+                                 .arg(round)));
     }
 }
 
