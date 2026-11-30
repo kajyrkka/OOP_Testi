@@ -4,19 +4,7 @@
 
 Toteuta arvauspeli oliopohjaisesti alla olevan luokkakaavion mukaisena luokkana `Game`.
 
-```mermaid
-classDiagram
-    class Game {
-        -maxNumber : int
-        -playerGuess : int
-        -randomNumber : int
-        -numOfGuesses : int
-        +Game(int maxNumber)
-        +~Game()
-        +play() void
-        -printGameResult() void
-    }
-```
+![Game-luokan luokkakaavio](luokkakaavio.png)
 
 `-` = private, `+` = public.
 
