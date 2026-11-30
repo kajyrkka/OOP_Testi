@@ -92,3 +92,4 @@ Jos korjaat työtä ennen määräaikaa, päivitä Moodleen uusi commit-tunniste
 | `git push` sanoo *rejected* | Aja ensin `git pull --no-edit origin main`, sitten `git push`. |
 | Avautuu tekstieditori (esim. Vim) | Unohtui `--no-edit`. Vimistä pääsee pois kirjoittamalla `:wq` ja painamalla Enter. |
 | `fatal: Need to specify how to reconcile divergent branches` | Aja kerran `git config pull.rebase false` ja sitten pull uudelleen. |
+| Liikaa sähköposteja epäonnistuneista ajoista | GitHubissa: profiilikuva → *Settings → Notifications → System → Actions*: poista sähköposti-ilmoitukset käytöstä. Tulokset näkyvät edelleen *Actions*-välilehdellä. |
