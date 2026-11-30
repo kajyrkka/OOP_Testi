@@ -24,6 +24,9 @@ add_test(NAME "fullGame: max 10, descending"    COMMAND tst_game "fullGame:max 1
 add_test(NAME "fullGame: max 1"                 COMMAND tst_game "fullGame:max 1, guess 1")
 add_test(NAME "fullGame: max 100, ascending"    COMMAND tst_game "fullGame:max 100, guesses 1,2,3...")
 add_test(NAME "fullGame: max 37, descending"    COMMAND tst_game "fullGame:max 37, guesses 37,36,35...")
+add_test(NAME "getters: max 10, ascending"      COMMAND tst_game "getters:max 10, guesses 1,2,3...")
+add_test(NAME "getters: max 37, descending"     COMMAND tst_game "getters:max 37, guesses 37,36,35...")
+add_test(NAME "getters: max 1"                  COMMAND tst_game "getters:max 1, guess 1")
 
 # Extra tests that exist only in the teacher's grader repo (not in student repos).
 include(${CMAKE_CURRENT_SOURCE_DIR}/hidden/tests.cmake OPTIONAL)
