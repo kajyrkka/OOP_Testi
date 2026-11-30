@@ -4,17 +4,21 @@
 
 Toteuta arvauspeli oliopohjaisesti alla olevan luokkakaavion mukaisena luokkana `Game`.
 
+```mermaid
+classDiagram
+    class Game {
+        -maxNumber : int
+        -playerGuess : int
+        -randomNumber : int
+        -numOfGuesses : int
+        +Game(int maxNumber)
+        +~Game()
+        +play() void
+        -printGameResult() void
+    }
 ```
-Game
-- maxNumber:int
-- playerGuess:int
-- randomNumber:int
-- numOfGuesses:int
-+ Game(int)
-+ ~Game()
-+ play():void
-- printGameResult():void
-```
+
+`-` = private, `+` = public.
 
 - Konstruktorissa annetaan parametrina maksimiarvo. Peli arpoo arvattavan luvun väliltä `1`–`maxNumber`.
 - Peli toteutetaan jäsenfunktioon `play()`. Se kysyy arvauksia, kunnes pelaaja arvaa oikein.
