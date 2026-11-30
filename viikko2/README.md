@@ -8,22 +8,27 @@ Toteuta arvauspeli oliopohjaisesti alla olevan luokkakaavion mukaisena luokkana 
 
 `-` = private, `+` = public.
 
-- Konstruktorissa annetaan parametrina maksimiarvo `maxNumber`. Konstruktori alustaa jäsenmuuttujat
-  ja tulostaa `CONSTRUCTOR: <maxNumber>`. Destruktori tulostaa `DESTRUCTOR`.
+- Konstruktori `Game()` alustaa jäsenmuuttujat nollaksi ja tulostaa `CONSTRUCTOR: <maxNumber>`
+  (eli `CONSTRUCTOR: 0`). Destruktori tulostaa `DESTRUCTOR`.
+- `setMaxNumber(int maxN)` asettaa maksimiarvon `maxNumber`.
 - `createRandomNumber()` arpoo arvattavan luvun väliltä `1`–`maxNumber` jäsenmuuttujaan `randomNumber`.
-- `play()` arpoo ensin luvun kutsumalla `createRandomNumber()`, ja kysyy sitten arvauksia,
-  kunnes pelaaja arvaa oikein. Pelaajan arvaus on `play()`-funktion paikallinen muuttuja.
+- `play()` pelaa pelin:
+  - Jos `maxNumber` on pienempi kuin 2, peliä ei voi pelata: `play()` palauttaa heti `false`
+    eikä tulosta mitään.
+  - Muuten se arpoo luvun kutsumalla `createRandomNumber()`, kysyy arvauksia, kunnes pelaaja arvaa
+    oikein, ja palauttaa `true`. Pelaajan arvaus on `play()`-funktion paikallinen muuttuja.
 - `getResult()` palauttaa, kuinka monella arvauksella oikea luku löytyi.
 - Luokan esittely kirjoitetaan otsikkotiedostoon `Game.h` ja toteutus tiedostoon `Game.cpp`.
-- Tee lopuksi `main.cpp`, jonka `main()`-funktiossa luodaan `Game`-olio (maksimiarvo 10), ajetaan peli
-  ja tulostetaan arvausten määrä `getResult()`-funktion avulla.
+- Tee lopuksi `main.cpp`, jonka `main()`-funktiossa luodaan `Game`-olio, asetetaan maksimiarvoksi 10,
+  ajetaan peli ja tulostetaan arvausten määrä `getResult()`-funktion avulla. Jos `play()` palauttaa
+  `false`, tulosta virheilmoitus.
 
 ## Esimerkkitulostus
 
 Kun oikea luku on 5 ja pelaaja arvaa 3, 7 ja 5:
 
 ```
-CONSTRUCTOR: 10
+CONSTRUCTOR: 0
 Anna arvaus 1-10
 Liian pieni
 Anna arvaus 1-10
@@ -38,7 +43,8 @@ Rivin `Arvauksia: 3` tulostaa `main()`, ja sen sanamuodon saat valita itse. Muut
 `Game`-luokka, ja testit vertaavat niitä tähän **merkki merkiltä**, joten kopioi tekstit tarkasti.
 
 Testit tarkistavat vain `Game`-luokan: luokkakaavion mukaiset jäsenet, `play()`-funktion tulostuksen
-ja `getResult()`-funktion paluuarvon. `main.cpp`:tä ei testata.
+ja paluuarvon (myös liian pienellä maksimiarvolla) sekä `getResult()`-funktion paluuarvon.
+`main.cpp`:tä ei testata.
 
 ## Tiedostot
 
@@ -58,6 +64,6 @@ ja `main()`-funktion.
 - Jos peli ei käynnisty, koska testien kääntäminen epäonnistuu: valitse
   *Edit → Preferences → Build & Run → General → Build before deploying:*
   **Build Only the Application to Be Run**. Tyypillisiä syitä testien kääntövirheisiin:
-  konstruktori ei ole muotoa `Game(int)`, `play()`, `createRandomNumber()` tai `getResult()` puuttuu
-  tai on eri niminen, tai `main()` on kirjoitettu tiedostoon `Game.cpp` eikä `main.cpp`.
+  `main()` on kirjoitettu tiedostoon `Game.cpp` eikä `main.cpp`, tai `Game.h` puuttuu tai on kesken.
+  (Puuttuva tai väärän muotoinen jäsenfunktio ei estä testien kääntymistä, vaan testi kertoo siitä.)
 - GitHubissa testit ajetaan jokaisella pushilla: **Actions**-välilehti → *viikko2*.
