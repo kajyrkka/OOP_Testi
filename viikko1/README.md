@@ -50,4 +50,9 @@ ja `main()`-funktion.
 - Avaa Qt Creatorissa `viikko1/CMakeLists.txt`.
 - Pelaa: aja `arvauspeli`-ohjelma (*Projects → Run → Run in terminal* päälle, jotta voit syöttää arvauksia).
 - Testit: *Tools → Tests → Run All Tests*.
+- Jos peli ei käynnisty, koska testien kääntäminen epäonnistuu: valitse
+  *Edit → Preferences → Build & Run → General → Build before deploying:*
+  **Build Only the Application to Be Run**. Tyypillisiä syitä testien kääntövirheisiin:
+  konstruktori ei ole muotoa `Game(int)`, `play()` puuttuu tai on eri niminen,
+  tai `main()` on kirjoitettu tiedostoon `Game.cpp` eikä `main.cpp`.
 - GitHubissa testit ajetaan jokaisella pushilla: **Actions**-välilehti → *viikko1*.

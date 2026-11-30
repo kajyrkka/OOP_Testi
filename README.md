@@ -50,6 +50,11 @@ Uusi kansio, esim. `viikko2/`, ilmestyy omaan repoosi.
 
 1. Avaa Qt Creatorissa tehtävän kansion `CMakeLists.txt`, esim. `viikko1/CMakeLists.txt`
    (*File → Open File or Project*). Jokainen viikko on oma projektinsa.
+
+   **Tee kerran Qt Creatorissa:** *Edit → Preferences → Build & Run → General →
+   Build before deploying:* **Build Only the Application to Be Run**.
+   Silloin ohjelman ajaminen (Ctrl+R) kääntää vain ohjelman, ei testejä, ja voit kokeilla ohjelmaasi
+   jo ennen kuin testit kääntyvät. Testit käännetään, kun ajat ne (*Run All Tests*).
 2. Tehtävänanto on kansion `README.md`-tiedostossa.
 3. Kirjoita ratkaisusi niihin tiedostoihin, jotka tehtävänannossa mainitaan.
 4. **Älä muokkaa** opettajan tiedostoja:
