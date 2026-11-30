@@ -14,20 +14,24 @@ Uudet tehtävät haet omaan repoosi komennolla `git pull` (ohje alla).
    - **Älä** valitse *Add a README*, *.gitignore* tai *license*: repon pitää olla täysin tyhjä.
 2. Jos valitsit **Private**: *Settings → Collaborators → Add people →* `t33bu`.
    Muuten opettaja ei näe työtäsi eikä sitä voida arvioida.
-3. Jos et ole käyttänyt gitiä tällä koneella, kerro sille nimesi ja sähköpostisi:
-   ```bash
-   git config --global user.name "Etunimi Sukunimi"
-   git config --global user.email "oma@sahkoposti.fi"
-   ```
-4. Aja nämä komennot (vaihda `<tunnus>` omaksi GitHub-tunnukseksesi):
+3. Kloonaa tämä repo koneellesi (terminaalissa, siinä kansiossa johon haluat kurssin tiedostot):
    ```bash
    git clone https://github.com/t33bu/oop_tehtavat.git
    cd oop_tehtavat
-   git remote rename origin upstream
-   git remote add origin https://github.com/<tunnus>/oop_tehtavat.git
-   git push -u origin main
-   git config pull.rebase false
    ```
+4. Aja käyttöönottoskripti samassa kansiossa:
+   - **Windows:** `.\setup-windows.cmd` (tai tuplaklikkaa tiedostoa `setup-windows.cmd` Resurssienhallinnassa)
+   - **Mac:** `bash setup-mac.sh`
+
+     **Macilla ennen skriptiä:** Macin git ei osaa kirjautua GitHubiin selaimella, eikä GitHub
+     hyväksy tavallista salasanaa. Asenna siksi ensin kirjautumisapuri jommallakummalla tavalla:
+     - `brew install --cask git-credential-manager` (vaatii [Homebrew](https://brew.sh)-asennuksen), tai
+     - `brew install gh` ja sitten `gh auth login` (valitse *GitHub.com → HTTPS → Login with a web browser*).
+
+   Skripti kysyy GitHub-tunnuksesi (ja nimesi ja sähköpostisi, jos git ei vielä tiedä niitä),
+   yhdistää kansion omaan repoosi ja lähettää sinne tiedostot. Git saattaa pyytää kirjautumaan GitHubiin.
+   Jos jokin menee pieleen, skripti kertoo mitä tarkistaa; korjaa ja aja se uudelleen.
+
    Nyt sinulla on kaksi etärepoa:
    - `origin` = **oma** repo GitHubissa. Sinne pushaat työsi.
    - `upstream` = **opettajan** repo. Sieltä haet uudet tehtävät.

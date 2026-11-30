@@ -1,2 +1,7 @@
 # Normalize line endings in the repository regardless of each student's git settings.
 * text=auto
+# Scripts need their platform's line endings to run.
+*.sh  text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
