@@ -4,7 +4,7 @@ Tämä repo sisältää kurssin viikkotehtävät, kukin omassa kansiossaan (`vii
 Uusi tehtävä ilmestyy tänne aina viikon alussa.
 
 Teet kaikki tehtävät **yhteen omaan repoosi**, jonka luot kurssin alussa kerran.
-Uudet tehtävät haet omaan repoosi komennolla `git pull` (ohje alla).
+Uudet tehtävät haet omaan repoosi komennolla `git pull --no-edit` (ohje alla).
 
 ## 1. Kerran kurssin alussa: oma repo
 
@@ -36,19 +36,23 @@ Uudet tehtävät haet omaan repoosi komennolla `git pull` (ohje alla).
    - `origin` = **oma** repo GitHubissa. Sinne pushaat työsi.
    - `upstream` = **opettajan** repo. Sieltä haet uudet tehtävät.
 
-   Tarkista komennolla `git remote -v`.
+   Tarkista komennolla `git remote -v`. Skripti asettaa gitin niin, että `git pull` hakee aina
+   opettajan reposta ja `git push` lähettää aina omaan repoosi.
 
 ## 2. Joka viikko: hae uusi tehtävä
 
 Tallenna ensin omat muutoksesi (`git add` + `git commit`), ja aja sitten:
 
 ```bash
-git pull --no-edit upstream main
+git pull --no-edit
 git push
 ```
 
 `git pull` hakee opettajan repon muutokset ja yhdistää (merge) ne omaan työhösi.
 Uusi kansio, esim. `viikko2/`, ilmestyy omaan repoosi.
+
+`git status` sanoo jatkossa esim. *Your branch is ahead of 'upstream/main' by 5 commits*.
+Se on normaalia: se vertaa työtäsi opettajan repoon.
 
 ## 3. Tehtävän tekeminen
 
@@ -76,21 +80,16 @@ Uusi kansio, esim. `viikko2/`, ilmestyy omaan repoosi.
    ```
 7. GitHub ajaa saman viikon testit jokaisella pushilla. Repon **Actions**-välilehdellä
    näet joka viikolle oman rivin: vihreä ✔ = testit menivät läpi, punainen ✘ = eivät.
-   Avaa ajo nähdäksesi yhteenvedon.
+   Avaa ajo nähdäksesi yhteenvedon. Testit haetaan aina opettajan reposta, joten tulos on sama
+   kuin arvioinnissa (opettajalla voi lisäksi olla piilotettuja testejä).
 
-## 4. Palautus Moodleen
+## 4. Palautus
 
-Kun tehtävä on valmis ja pushattu, palauta Moodlen tehtävään:
+Ilmoita Moodleen **kerran kurssin alussa** oman repon osoite, esim.
+`https://github.com/<tunnus>/oop_tehtavat`.
 
-1. **Repon osoite**, esim. `https://github.com/<tunnus>/oop_tehtavat` (sama joka viikko)
-2. **Commit-tunniste (hash)** siitä versiosta, jonka haluat arvioitavan:
-   ```bash
-   git rev-parse HEAD
-   ```
-   tai GitHubista: *Commits* → kopiointipainike commitin kohdalla.
-
-**Arvioidaan vain palautettu commit** ja vain kyseisen viikon kansio.
-Jos korjaat työtä ennen määräaikaa, päivitä Moodleen uusi commit-tunniste.
+Muuta palautettavaa ei ole: **arvioidaan se, mitä omassa repossasi on `main`-haarassa
+määräajan päättyessä**, ja vain kyseisen viikon kansio. Muista siis pushata ajoissa.
 
 ## 5. Ongelmatilanteita
 
@@ -100,5 +99,6 @@ Jos korjaat työtä ennen määräaikaa, päivitä Moodleen uusi commit-tunniste
 | `git pull` sanoo *CONFLICT* | Olet muokannut opettajan tiedostoa. Peru yhdistäminen: `git merge --abort` ja kysy opettajalta. |
 | `git push` sanoo *rejected* | Aja ensin `git pull --no-edit origin main`, sitten `git push`. |
 | Avautuu tekstieditori (esim. Vim) | Unohtui `--no-edit`. Vimistä pääsee pois kirjoittamalla `:wq` ja painamalla Enter. |
-| `fatal: Need to specify how to reconcile divergent branches` | Aja kerran `git config pull.rebase false` ja sitten pull uudelleen. |
+| `fatal: Need to specify how to reconcile divergent branches` | Aja käyttöönottoskripti uudelleen (se korjaa asetukset), ja sitten pull uudelleen. |
+| `git pull` ei tuo uutta tehtävää | Aja käyttöönottoskripti uudelleen (se korjaa asetukset), tai hae suoraan: `git pull --no-edit upstream main`. |
 | Liikaa sähköposteja epäonnistuneista ajoista | GitHubissa: profiilikuva → *Settings → Notifications → System → Actions*: poista sähköposti-ilmoitukset käytöstä. Tulokset näkyvät edelleen *Actions*-välilehdellä. |

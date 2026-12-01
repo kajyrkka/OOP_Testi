@@ -22,8 +22,12 @@ for /f "delims=" %%U in ('git config --get remote.upstream.url') do set "UPSTREA
 
 rem Jo tehty?
 if not "%UPSTREAM%"=="-" if not "%ORIGIN%"=="-" (
+    call :pullpush
     echo Repo on jo otettu kayttoon:
     git remote -v
+    echo.
+    echo Uudet tehtavat: git pull --no-edit    Oma tyo GitHubiin: git push
+    set "RESULT=0"
     goto :end
 )
 
@@ -60,13 +64,12 @@ set "REPO=%REPO: =%"
 set "URL=https://github.com/%GHUSER%/%REPO%.git"
 
 git remote add origin %URL% || (set "MSG=origin-etarepon lisaaminen epaonnistui." & goto :fail)
-git config pull.rebase false
 
 rem 4. Ensimmainen push
 echo.
 echo Lahetetaan koodi repoon %URL% ...
 echo (Git saattaa avata selaimen GitHubiin kirjautumista varten.)
-git push -u origin main
+git push origin main
 if errorlevel 1 (
     git remote remove origin
     echo.
@@ -79,15 +82,25 @@ if errorlevel 1 (
     goto :end
 )
 
+call :pullpush
+
 echo.
 echo Valmis! Etarepot:
 git remote -v
 echo.
-echo Uudet tehtavat haet jatkossa komennoilla:
-echo     git pull --no-edit upstream main
-echo     git push
+echo Jatkossa:
+echo     git pull --no-edit    hakee uudet tehtavat opettajan reposta
+echo     git push              lahettaa tyosi omaan repoosi
 set "RESULT=0"
 goto :end
+
+rem Plain "git pull" fetches from the teacher (upstream), plain "git push" goes to own repo (origin).
+:pullpush
+git config branch.main.remote upstream
+git config branch.main.merge refs/heads/main
+git config remote.pushDefault origin
+git config pull.rebase false
+exit /b 0
 
 :fail
 echo.

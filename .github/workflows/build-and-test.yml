@@ -9,6 +9,10 @@ on:
         description: Assignment folder, e.g. viikko1
         type: string
         required: true
+      teacher_repo:
+        description: Teacher's public repo (owner/name); its tests/ and CMakeLists.txt are used
+        type: string
+        required: true
 
 jobs:
   test:
@@ -16,6 +20,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+
+      # Always test against the teacher's current tests/ and CMakeLists.txt, never the
+      # student's copies, so a green result means the same as in grading (minus hidden tests).
+      - name: Use the teacher's tests
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${{ inputs.teacher_repo }}.git" teacher
+          git -C teacher sparse-checkout set "${{ inputs.folder }}"
+          rm -rf "${{ inputs.folder }}/tests"
+          cp -r "teacher/${{ inputs.folder }}/tests" "${{ inputs.folder }}/tests"
+          cp "teacher/${{ inputs.folder }}/CMakeLists.txt" "${{ inputs.folder }}/CMakeLists.txt"
+          rm -rf teacher
 
       - name: Install Qt and build tools
         run: |

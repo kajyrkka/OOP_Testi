@@ -10,6 +10,14 @@ cd "$(dirname "$0")" || exit 1
 
 fail() { echo; echo "VIRHE: $1"; exit 1; }
 
+# Plain "git pull" fetches from the teacher (upstream), plain "git push" goes to own repo (origin).
+configure_pull_push() {
+    git config branch.main.remote upstream
+    git config branch.main.merge refs/heads/main
+    git config remote.pushDefault origin
+    git config pull.rebase false
+}
+
 command -v git >/dev/null 2>&1 || fail "git puuttuu. Asenna se ensin (Macissa: xcode-select --install)."
 git rev-parse --git-dir >/dev/null 2>&1 || fail "Tämä kansio ei ole git-repo. Kloonaa ensin: git clone https://github.com/$TEACHER_REPO.git"
 
@@ -18,8 +26,11 @@ upstream_url=$(git config --get remote.upstream.url)
 
 # Already done?
 if [ -n "$upstream_url" ] && [ -n "$origin_url" ]; then
+    configure_pull_push
     echo "Repo on jo otettu käyttöön:"
     git remote -v
+    echo
+    echo "Uudet tehtävät: git pull --no-edit    Oma työ GitHubiin: git push"
     exit 0
 fi
 
@@ -55,13 +66,12 @@ repo=$(echo "$repo" | tr -d '[:space:]')
 url="https://github.com/$user/$repo.git"
 
 git remote add origin "$url" || fail "origin-etärepon lisääminen epäonnistui."
-git config pull.rebase false
 
 # 4. First push.
 echo
 echo "Lähetetään koodi repoon $url ..."
 echo "(Git saattaa pyytää kirjautumaan GitHubiin.)"
-if ! git push -u origin main; then
+if ! git push origin main; then
     git remote remove origin
     echo
     echo "VIRHE: push epäonnistui. Tarkista:"
@@ -74,10 +84,12 @@ if ! git push -u origin main; then
     exit 1
 fi
 
+configure_pull_push
+
 echo
 echo "Valmis! Etärepot:"
 git remote -v
 echo
-echo "Uudet tehtävät haet jatkossa komennoilla:"
-echo "    git pull --no-edit upstream main"
-echo "    git push"
+echo "Jatkossa:"
+echo "    git pull --no-edit    hakee uudet tehtävät opettajan reposta"
+echo "    git push              lähettää työsi omaan repoosi"
