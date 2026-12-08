@@ -21,14 +21,16 @@ Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
    Muutoin opettaja ei näe tehtäviäsi eikä niitä voida arvioida!
 
-3. Kloonaa **opettajan** repo koneellesi valitsemaasi kansioon. Ensin käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot (Windowsissa cmd tai PowerShell, Macissa Terminal) ja kirjoita:
+## 2. Kerran kurssin alussa: yhdistä opettajan repoon
+
+1. Kloonaa **opettajan** repo koneellesi valitsemaasi kansioon. Ensin käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot (Windowsissa cmd tai PowerShell, Macissa Terminal) ja kirjoita:
 
    ```bash
    git clone https://github.com/t33bu/oop_tehtavat.git
    cd oop_tehtavat
    ```
 
-4. Sitten aja käyttöönottoskripti samassa kansiossa:
+2. Sitten aja käyttöönottoskripti samassa kansiossa:
    - **Windows:** `.\setup-windows.cmd` tai tuplaklikkaa tiedostoa.
    - **Mac:** `bash setup-mac.sh`. Älä käynnistä skriptiä muulla tavoin.
 
@@ -46,7 +48,7 @@ Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
    - `origin` = **oma** repo, jonne aina talletat työsi
    - `upstream` = **opettajan** repo, josta aina haet uuden tehtävän
 
-## 2. Joka viikko: hae uusi tehtävä
+## 3. Joka viikko: hae uusi tehtävä
 
 Tallenna ensin varalta muutokset omalta koneeltasi:
 
@@ -68,7 +70,7 @@ Uusi kansio, esim. `viikko2/`, ilmestyy omaan repoosi.
 `git status` sanoo jatkossa esim. *Your branch is ahead of 'upstream/main' by x commits*.
 Se on normaalia: se vertaa työtäsi opettajan repoon.
 
-## 3. Tehtävän tekeminen
+## 4. Tehtävän tekeminen
 
 1. Avaa Qt Creatorissa tehtävän kansiosta tiedosto `CMakeLists.txt`, esim. `viikko1/CMakeLists.txt` (*File → Open File or Project*). Jokainen viikko on oma projektinsa.
 
@@ -98,14 +100,14 @@ Se on normaalia: se vertaa työtäsi opettajan repoon.
    git push
    ```
 
-## 4. Palautus
+## 5. Palautus
 
 Ilmoita Moodleen **kerran kurssin alussa** oman repon osoite, esim.
 `https://github.com/<tunnus>/oop_tehtavat`.
 
 Muuta palautettavaa ei ole: Kurssilla arvioidaan se mitä omassa repossasi on `main`-haarassa tehtävän deadlinen päättyessä. Muista siis pushata ajoissa!
 
-## 5. Ongelmatilanteita
+## 6. Ongelmatilanteita
 
 | Tilanne | Ratkaisu |
 |---|---|
