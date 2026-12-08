@@ -27,12 +27,10 @@
 // Expected texts, exactly as in the assignment.
 // ---------------------------------------------------------------------------
 namespace expected {
-const std::string constructor = "CONSTRUCTOR: 0"; // maxNumber is still 0 in the constructor
 std::string prompt(int max) { return "Anna arvaus 1-" + std::to_string(max); }
 const std::string tooSmall = "Liian pieni";
 const std::string tooBig = "Liian suuri";
 const std::string right = "Oikea vastaus!";
-const std::string destructor = "DESTRUCTOR";
 } // namespace expected
 
 // ---------------------------------------------------------------------------
@@ -118,7 +116,7 @@ static std::vector<std::string> splitLines(const std::string &text)
 // Output the game should print when the secret number is n.
 static std::vector<std::string> expectedLines(int max, int n, const std::vector<int> &guesses)
 {
-    std::vector<std::string> lines{expected::constructor};
+    std::vector<std::string> lines;
     for (int g : guesses) {
         lines.push_back(expected::prompt(max));
         if (g < n) {
@@ -130,7 +128,6 @@ static std::vector<std::string> expectedLines(int max, int n, const std::vector<
             break;
         }
     }
-    lines.push_back(expected::destructor);
     return lines;
 }
 
@@ -176,8 +173,7 @@ template<class G> int callGetResult(G &g)
 }
 
 // Creates a Game on the stack, calls setMaxNumber(max) unless max is INT_MIN,
-// plays it with the given input and returns everything printed, including the
-// destructor's message.
+// plays it with the given input and returns everything printed.
 template<class G> GameRun runGameAs(int max, const std::vector<int> &guesses)
 {
     GameRun run;
@@ -366,7 +362,7 @@ void TestGame::invalidMax()
                                  "right away when maxNumber is less than 2.\n  Output was:\n%2")
                              .arg(call, QString::fromStdString(joinLines(actual)))));
 
-    const std::vector<std::string> exp{expected::constructor, expected::destructor};
+    const std::vector<std::string> exp; // nothing at all
     if (actual != exp)
         QFAIL(qPrintable(QString("play() %1 should print nothing.\n"
                                  "  Expected output:\n%2  Actual output:\n%3")
@@ -446,4 +442,4 @@ void TestGame::getResult()
 }
 
 QTEST_APPLESS_MAIN(TestGame)
-#include "tst_game.moc"
+#include "testing.moc"
