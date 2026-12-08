@@ -1,9 +1,10 @@
 # Olio-ohjelmointi: viikkotehtävät
 
 Tämä repo sisältää kurssin viikkotehtävät, kukin omassa kansiossaan (`viikko1/`, `viikko2/`, ...).
-Uusi tehtävä ilmestyy tänne viikoittain luennoille.
 
-Teet kaikki tehtävät **yhteen omaan repoosi**, jonka luot kurssin alussa kerran ja yhdistät sen opettajan tehtävärepoon. Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
+Teet kaikki tehtävät yhteen **omaan repoosi**, jonka luot kurssin alussa kerran ja yhdistät sen tähän **opettajan** tehtävärepoon. 
+
+Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
 ## 1. Kerran kurssin alussa: oma repo
 
