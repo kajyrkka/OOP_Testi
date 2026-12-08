@@ -2,7 +2,7 @@
 
 Tämä repo sisältää kurssin viikkotehtävät, kukin omassa kansiossaan (`viikko1/`, `viikko2/`, ...).
 
-Teet kaikki tehtävät yhteen **omaan repoosi**, jonka luot kurssin alussa kerran ja yhdistät sen tähän **opettajan** tehtävärepoon. 
+Teet kaikki tehtävät yhteen **omaan repoosi**, jonka luot kurssin alussa kertaalleen ja yhdistät sen tähän **opettajan** tehtävärepoon. 
 
 Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
