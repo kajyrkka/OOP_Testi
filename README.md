@@ -44,7 +44,7 @@ Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
    Jos jokin menee pieleen, skripti kertoo mitä tarkistaa; korjaa ja aja uudelleen.
 
-   Tarkista komennolla `git remote -v` että sinulla on kaksi etärepoa GitHubissa:
+   Tarkista komennolla `git remote -v` että sinulla on neljä etärepoa GitHubissa:
    - `origin` = **oma** repo, jonne aina talletat työsi
    - `upstream` = **opettajan** repo, josta aina haet uuden tehtävän
 
