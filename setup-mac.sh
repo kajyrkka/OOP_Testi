@@ -2,6 +2,7 @@
 # Kurssirepon käyttöönotto (Mac / Linux). Aja kerran kloonauksen jälkeen:
 #     bash setup-mac.sh
 # Tekee: origin -> upstream (opettajan repo), origin = oma GitHub-repo, git-asetukset, push.
+# Toisella koneella (oman repon klooni): lisää opettajan repon upstreamiksi.
 
 TEACHER_REPO="t33bu/oop_tehtavat"
 DEFAULT_REPO_NAME="oop_tehtavat"
@@ -16,6 +17,19 @@ configure_pull_push() {
     git config branch.main.merge refs/heads/main
     git config remote.pushDefault origin
     git config pull.rebase false
+    # No editor pops up for the merge message: "git pull" works without --no-edit.
+    # (Side effect: "git commit" without -m aborts; use -m or Qt Creator.)
+    git config core.editor true
+}
+
+done_message() {
+    echo
+    echo "Valmis! Etärepot:"
+    git remote -v
+    echo
+    echo "Jatkossa:"
+    echo "    git pull              hakee uudet tehtävät opettajan reposta"
+    echo "    git push              lähettää työsi omaan repoosi"
 }
 
 command -v git >/dev/null 2>&1 || fail "git puuttuu. Asenna se ensin (Macissa: xcode-select --install)."
@@ -30,15 +44,23 @@ if [ -n "$upstream_url" ] && [ -n "$origin_url" ]; then
     echo "Repo on jo otettu käyttöön:"
     git remote -v
     echo
-    echo "Uudet tehtävät: git pull --no-edit    Oma työ GitHubiin: git push"
+    echo "Uudet tehtävät: git pull    Oma työ GitHubiin: git push"
     exit 0
 fi
 
 # 1. Teacher's repo becomes "upstream".
+own_clone=""
 if [ -z "$upstream_url" ]; then
-    case "$origin_url" in
-        *"$TEACHER_REPO"*) git remote rename origin upstream || fail "origin -> upstream epäonnistui." ;;
-        *) fail "origin ei ole opettajan repo ($origin_url). Kloonaa https://github.com/$TEACHER_REPO.git ja aja skripti siinä kansiossa." ;;
+    [ -n "$origin_url" ] || fail "Kansiolla ei ole etärepoa. Kloonaa https://github.com/$TEACHER_REPO.git ja aja skripti siinä kansiossa."
+    # GitHub URLs ignore case, so compare in lower case.
+    origin_lower=$(printf '%s' "$origin_url" | tr '[:upper:]' '[:lower:]')
+    case "$origin_lower" in
+        *"$TEACHER_REPO"*)
+            git remote rename origin upstream || fail "origin -> upstream epäonnistui." ;;
+        *)
+            # Normally the student's own repo, cloned on a second computer: keep it as origin.
+            git remote add upstream "https://github.com/$TEACHER_REPO.git" || fail "upstream-etärepon lisääminen epäonnistui."
+            own_clone=1 ;;
     esac
 fi
 echo "OK: opettajan repo = upstream"
@@ -56,13 +78,28 @@ if [ -z "$(git config user.email)" ]; then
 fi
 echo "OK: git-käyttäjä = $(git config user.name) <$(git config user.email)>"
 
+# Second computer: own repo is already origin, nothing to push.
+if [ -n "$own_clone" ]; then
+    configure_pull_push
+    echo "OK: oma repo = origin"
+    done_message
+    exit 0
+fi
+
 # 3. Own repo becomes "origin".
 read -r -p "GitHub-tunnuksesi: " user
-user=$(echo "$user" | tr -d '[:space:]@')
+user=$(printf '%s' "$user" | tr -d '[:space:]@')
 [ -n "$user" ] || fail "GitHub-tunnus puuttuu."
+case "$user" in
+    *[!A-Za-z0-9-]*) fail "GitHub-tunnuksessa saa olla vain kirjaimia, numeroita ja viivoja. Anna pelkkä tunnus, ei repon osoitetta." ;;
+esac
 read -r -p "Oman repon nimi [$DEFAULT_REPO_NAME]: " repo
-repo=$(echo "$repo" | tr -d '[:space:]')
+repo=$(printf '%s' "$repo" | tr -d '[:space:]')
+repo="${repo%.git}"
 [ -n "$repo" ] || repo="$DEFAULT_REPO_NAME"
+case "$repo" in
+    *[!A-Za-z0-9._-]*) fail "Repon nimessä saa olla vain kirjaimia, numeroita sekä merkkejä . _ -" ;;
+esac
 url="https://github.com/$user/$repo.git"
 
 git remote add origin "$url" || fail "origin-etärepon lisääminen epäonnistui."
@@ -85,11 +122,4 @@ if ! git push origin main; then
 fi
 
 configure_pull_push
-
-echo
-echo "Valmis! Etärepot:"
-git remote -v
-echo
-echo "Jatkossa:"
-echo "    git pull --no-edit    hakee uudet tehtävät opettajan reposta"
-echo "    git push              lähettää työsi omaan repoosi"
+done_message
