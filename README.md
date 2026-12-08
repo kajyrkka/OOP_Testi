@@ -11,8 +11,9 @@ Teet kaikki tehtävät **yhteen omaan repoosi**, jonka luot kurssin alussa kerra
    - **Repository name:** `oop_tehtavat` tai oma vastaava
    - **Description:** "Olio-ohjelmoinnin viikkotehtävät" tai vastaava
    - **Visibility:** **Public** tai **Private**
-   - **Start with template:** Ei
+   - **Start with a template:** No template
    - **Älä** valitse *Add a README*, *.gitignore* tai *license*: repon pitää olla täysin tyhjä.
+   - **Choose hash Algorithm**: SHA-1
 2. Jos valitsit **Private**: Tee asetus *Settings → Collaborators → Add people →* 
    - O-ryhmä: `t33bu` ja `pmustone25`
    - L-ryhmä: `kajyrkka`
@@ -50,7 +51,7 @@ Tallenna ensin varalta muutokset omalta koneeltasi:
 
 ```bash
 git add .
-git commit -m "kuvaus koodimuutoksista"
+git commit -m "kuvaus muutoksista"
 ```
 
 Ja hae sitten uusi tehtävä opettajan GitHubista:
@@ -70,28 +71,31 @@ Se on normaalia: se vertaa työtäsi opettajan repoon.
 
 1. Avaa Qt Creatorissa tehtävän kansiosta tiedosto `CMakeLists.txt`, esim. `viikko1/CMakeLists.txt` (*File → Open File or Project*). Jokainen viikko on oma projektinsa.
 
-   **Tee kerran Qt Creatorissa:** *Edit → Preferences → Build & Run → General →
+2. **Tee kerran Qt Creatorissa:** *Edit → Preferences → Build & Run → General →
    Build before deploying:* **Build Only the Application to Be Run**.
-   Silloin ohjelman ajaminen (Ctrl+R) kääntää vain ohjelman, ei testejä, ja voit kokeilla ohjelmaasi
-   jo ennen kuin testit kääntyvät. Testit käännetään, kun ajat ne (*Run All Tests*).
-2. Tehtävänanto on kansion `README.md`-tiedostossa.
-3. Kirjoita ratkaisusi niihin tiedostoihin, jotka tehtävänannossa mainitaan.
-4. **Älä muokkaa** opettajan tiedostoja:
+   Silloin ohjelman ajaminen kääntää vain ohjelman ilman testejä ja voit kokeilla ohjelmaasi ennen testausta. 
+
+3. **Tee joka viikon projektille:** *Projects → Run → Run in terminal* (ruksi päälle). Ohjelma lukee syötteen näppäimistöltä vain terminaalissa; muuten se näyttää ikään kuin jäävän jumiin. Asetus on projektikohtainen, joten se pitää laittaa jokaisen viikon projektille erikseen.
+
+4. Tehtävänanto on viikkokansion `README.md`-tiedostossa.
+
+5. Kirjoita ratkaisusi niihin tiedostoihin, jotka tehtävänannossa mainitaan.
+
+6. **Älä muokkaa** opettajan tiedostoja:
    - minkään viikon `tests/`-kansiota, `CMakeLists.txt`- tai `README.md`-tiedostoa
    - kansiota `.github/` tai juuren tiedostoja `README.md`, `.gitignore`, `.gitattributes` tai setup-skriptejä. 
 
-   Arvioinnissa käytetään aina opettajan versioita näistä, mutta muokkaaminen voi aiheuttaa ongelmia GitHubin kanssa, kun haet seuraavan tehtävän.
-5. Testaa Qt Creatorissa: *Tools → Tests → Run All Tests*.
-6. Tallenna työsi GitHubiin säännöllisesti:
+   Arvioinnissa käytetään aina opettajan versioita näistä, mutta muokkaaminen voi aiheuttaa ongelmia GitHubin kanssa kun haet seuraavan tehtävän.
+
+7. Testaa Qt Creatorissa: *Tools → Tests → Run All Tests*.
+
+8. Tallenna työsi GitHubiin säännöllisesti:
 
    ```bash
    git add .
-   git commit -m "viikko1: kuvaus muutoksista"
+   git commit -m "kuvaus muutoksista"
    git push
    ```
-
-7. Jokaisella pushilla GitHub ajaa automaattisesti koodille testit. Repon **Actions**-välilehdellä näet joka viikolle oman rivin: vihreä ✔ = testit menivät läpi, punainen ✘ = eivät. Testit haetaan aina opettajan reposta, joten tulos on sama
-   kuin arvioinnissa (opettajalla voi lisäksi olla piilotettuja testejä). **TODO teemu: tämä rivi ehkä pois?**
 
 ## 4. Palautus
 

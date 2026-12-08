@@ -40,7 +40,7 @@ Arvauksia: 3
 
 Luvut `3`, `7` ja `5` ovat pelaajan syötteitä. Kehote `Anna arvaus 1-20` päättyy rivinvaihtoon (`endl`), joten syöte tulee omalle rivilleen.
 
-Rivin `Arvauksia: 3` tulostaa `main()`. Muut rivit tulostaa `Game`-luokka. Testit vertaavat niitä esimerkkiin **merkki merkiltä**, joten kopioi tulostus tarkasti.
+Rivin `Arvauksia: 3` tulostaa `main()`, ja sen sanamuodon saat valita itse. Muut rivit tulostaa `Game`-luokka. Testit vertaavat niitä esimerkkiin **merkki merkiltä**, joten kopioi tulostus tarkasti.
 
  *ℹ️ Hox! Usein koodaus on hankalampaa ja virheitä syntyy enemmän, jos yrittää kirjoittaa koko ohjelman kerralla! Toteuta ohjelma aina vaihe vaiheelta toiminnallisuus kerrallaan, testaa toiminnallisuus ja vasta sitten siirry seuraavaan toiminnallisuuteen.*
 
