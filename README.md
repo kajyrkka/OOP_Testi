@@ -8,7 +8,7 @@ Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
 ## 1. Kerran kurssin alussa: oma repo
 
-1. Luo GitHubissa uusi repo: **New repository**
+1. Luo GitHubissa uusi **oma** repo: **New repository**
    - **Repository name:** `oop_tehtavat` tai oma vastaava
    - **Description:** "Olio-ohjelmoinnin viikkotehtävät" tai vastaava
    - **Visibility:** **Public** tai **Private**
@@ -21,7 +21,7 @@ Uudet tehtävät haet omaan repoosi aina luennon jälkeen.
 
    Muutoin opettaja ei näe tehtäviäsi eikä niitä voida arvioida!
 
-3. Seuraavaksi kloonaa **opettajan** repo koneellesi. Ensin käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot (Windowsissa cmd tai PowerShell, Macissa Terminal) ja kirjoita:
+3. Kloonaa **opettajan** repo koneellesi valitsemaasi kansioon. Ensin käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot (Windowsissa cmd tai PowerShell, Macissa Terminal) ja kirjoita:
 
    ```bash
    git clone https://github.com/t33bu/oop_tehtavat.git
