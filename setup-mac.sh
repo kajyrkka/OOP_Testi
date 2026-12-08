@@ -26,10 +26,6 @@ done_message() {
     echo
     echo "Valmis! Etärepot:"
     git remote -v
-    echo
-    echo "Jatkossa:"
-    echo "    git pull              hakee uudet tehtävät opettajan reposta"
-    echo "    git push              lähettää työsi omaan repoosi"
 }
 
 command -v git >/dev/null 2>&1 || fail "git puuttuu. Asenna se ensin (Macissa: xcode-select --install)."
@@ -43,8 +39,6 @@ if [ -n "$upstream_url" ] && [ -n "$origin_url" ]; then
     configure_pull_push
     echo "Repo on jo otettu käyttöön:"
     git remote -v
-    echo
-    echo "Uudet tehtävät: git pull    Oma työ GitHubiin: git push"
     exit 0
 fi
 
@@ -106,7 +100,7 @@ git remote add origin "$url" || fail "origin-etärepon lisääminen epäonnistui
 
 # 4. First push.
 echo
-echo "Lähetetään koodi repoon $url ..."
+echo "Talletetaan koodi repoon $url ..."
 echo "(Git saattaa pyytää kirjautumaan GitHubiin.)"
 if ! git push origin main; then
     git remote remove origin

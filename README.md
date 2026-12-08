@@ -11,17 +11,22 @@ Teet kaikki tehtävät **yhteen omaan repoosi**, jonka luot kurssin alussa kerra
    - **Repository name:** `oop_tehtavat` tai oma vastaava
    - **Description:** "Olio-ohjelmoinnin viikkotehtävät" tai vastaava
    - **Visibility:** **Public** tai **Private**
+   - **Start with template:** Ei
    - **Älä** valitse *Add a README*, *.gitignore* tai *license*: repon pitää olla täysin tyhjä.
 2. Jos valitsit **Private**: Tee asetus *Settings → Collaborators → Add people →* 
    - O-ryhmä: `t33bu` ja `pmustone25`
    - L-ryhmä: `kajyrkka`
-   - Muuten opettaja ei näe työtäsi eikä sitä voida arvioida!
-3. Kloonaa tämä repo koneellesi. Käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot ja kirjoita:
+
+   Muutoin opettaja ei näe tehtäviäsi eikä niitä voida arvioida!
+
+3. Seuraavaksi kloonaa **opettajan** repo koneellesi. Ensin käynnistä komentotulkki siinä kansiossa johon haluat kurssin tiedostot (Windowsissa cmd tai PowerShell, Macissa Terminal) ja kirjoita:
+
    ```bash
    git clone https://github.com/t33bu/oop_tehtavat.git
    cd oop_tehtavat
    ```
-4. Aja käyttöönottoskripti samassa kansiossa:
+
+4. Sitten aja käyttöönottoskripti samassa kansiossa:
    - **Windows:** `.\setup-windows.cmd` tai tuplaklikkaa tiedostoa.
    - **Mac:** `bash setup-mac.sh`. Älä käynnistä skriptiä muulla tavoin.
 

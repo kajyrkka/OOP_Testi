@@ -29,8 +29,6 @@ if not "%UPSTREAM%"=="-" if not "%ORIGIN%"=="-" (
     call :pullpush
     echo Repo on jo otettu kayttoon:
     git remote -v
-    echo.
-    echo Uudet tehtavat: git pull    Oma tyo GitHubiin: git push
     set "RESULT=0"
     goto :end
 )
@@ -103,7 +101,7 @@ git remote add origin "%URL%" || (set "MSG=origin-etarepon lisaaminen epaonnistu
 
 rem 4. Ensimmainen push
 echo.
-echo Lahetetaan koodi repoon %URL% ...
+echo Talletetaan koodi repoon %URL% ...
 echo (Git saattaa avata selaimen GitHubiin kirjautumista varten.)
 git push origin main
 if errorlevel 1 (
@@ -127,9 +125,6 @@ echo.
 echo Valmis! Etarepot:
 git remote -v
 echo.
-echo Jatkossa:
-echo     git pull              hakee uudet tehtavat opettajan reposta
-echo     git push              lahettaa tyosi omaan repoosi
 set "RESULT=0"
 goto :end
 
